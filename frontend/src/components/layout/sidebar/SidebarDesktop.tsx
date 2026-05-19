@@ -20,7 +20,7 @@ interface SidebarDesktopProps {
 
 export function SidebarDesktop({ navItems, onLogoutClick }: SidebarDesktopProps) {
   const pathname = usePathname();
-  const { isSidebarCollapsed, toggleSidebar } = useAppStore();
+  const { isSidebarCollapsed, toggleSidebar, projectLogo, projectTitle, projectSubtitle } = useAppStore();
   const [expanded, setExpanded] = useState<string | null>(
     pathname.startsWith('/settings') ? 'Settings' : null
   );
@@ -35,13 +35,21 @@ export function SidebarDesktop({ navItems, onLogoutClick }: SidebarDesktopProps)
       </button>
 
       <div className={`flex items-center mb-8 px-2 ${isSidebarCollapsed ? 'justify-center w-full' : 'space-x-3'}`}>
-        <div className="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white shrink-0">
-          <Droplets className="w-6 h-6" />
-        </div>
+        {projectLogo ? (
+          <img 
+            src={`/api/be${projectLogo}`} 
+            alt="Logo" 
+            className="w-10 h-10 object-contain rounded-lg shrink-0" 
+          />
+        ) : (
+          <div className="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white shrink-0">
+            <Droplets className="w-6 h-6" />
+          </div>
+        )}
         {!isSidebarCollapsed && (
           <div className="flex flex-col overflow-hidden">
-            <span className="text-lg font-extrabold tracking-tighter text-blue-600 truncate">Fluidity UI</span>
-            <span className="text-[10px] uppercase tracking-widest text-slate-400 font-bold truncate">Premium Analytics</span>
+            <span className="text-lg font-extrabold tracking-tighter text-blue-600 truncate">{projectTitle}</span>
+            <span className="text-[10px] uppercase tracking-widest text-slate-400 font-bold truncate">{projectSubtitle}</span>
           </div>
         )}
       </div>

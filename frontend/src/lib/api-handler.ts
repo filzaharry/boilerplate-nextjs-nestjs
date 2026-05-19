@@ -14,11 +14,18 @@ export async function backendFetch<T>(endpoint: string, options: RequestInit = {
 
   const defaultOptions: RequestInit = {
     ...options,
-    headers: {
+  };
+
+  if (options.body instanceof FormData) {
+    defaultOptions.headers = {
+      ...Object.fromEntries(headers.entries()),
+    };
+  } else {
+    defaultOptions.headers = {
       'Content-Type': 'application/json',
       ...Object.fromEntries(headers.entries()),
-    },
-  };
+    };
+  }
 
   const response = await fetch(url, defaultOptions);
 

@@ -6,6 +6,10 @@ import { Entry } from "@/types/entry";
 import { Table } from "@/components/ui/Table";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useEntryTableColumns } from "./columns";
+import { EntryService } from "@/services/entry.service";
+import { useExportData } from "@/hooks/useExportData";
+import { ExportModal } from "@/components/ui/ExportModal";
+import { exportColumns } from "./export-columns";
 
 interface Props {
   openCreateModal: () => void;
@@ -27,6 +31,22 @@ export function EntriesTableSection({ openCreateModal, openEditModal, openDelete
 
   const columns = useEntryTableColumns(openEditModal, openDeleteModal);
 
+  const {
+    isConfirmOpen,
+    isExporting,
+    progress,
+    totalRecords,
+    processedRecords,
+    startExport,
+    confirmExport,
+    cancelExport,
+  } = useExportData<Entry>({
+    fetchPageFn: EntryService.findAll as (query: Record<string, unknown>) => Promise<{ data: Entry[]; meta: { total: number; last_page: number; limit: number } }>,
+    columns: exportColumns,
+    fileName: `entries-export-${new Date().toISOString().slice(0, 10)}.csv`,
+    chunkSize: 100,
+  });
+
   return (
     <div className="mx-auto w-full space-y-gutter">
       {/* Page Header */}
@@ -35,6 +55,8 @@ export function EntriesTableSection({ openCreateModal, openEditModal, openDelete
         description="Manage and monitor customer campaign entry submissions."
         onCreate={openCreateModal}
         createPermission="entry.create"
+        onExport={() => startExport(query as Record<string, unknown>)}
+        exportPermission="entry.export"
       />
 
       {/* Table Card */}
@@ -75,6 +97,16 @@ export function EntriesTableSection({ openCreateModal, openEditModal, openDelete
           />
         </div>
       </div>
+
+      <ExportModal
+        isOpen={isConfirmOpen}
+        isExporting={isExporting}
+        progress={progress}
+        totalRecords={totalRecords}
+        processedRecords={processedRecords}
+        onConfirm={confirmExport}
+        onCancel={cancelExport}
+      />
 
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4"></div>

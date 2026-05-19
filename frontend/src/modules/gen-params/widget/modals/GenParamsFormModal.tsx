@@ -17,8 +17,10 @@ interface GenParamsFormModalProps {
 }
 
 export function GenParamsFormModal({ isOpen, onClose, param, onSuccess }: GenParamsFormModalProps) {
-  const { showSnackbar } = useAppStore();
+  const { showSnackbar, fetchProjectSettings } = useAppStore();
   const [formData, setFormData] = useState<Partial<GenParam>>({});
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [filePreview, setFilePreview] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const [prevParam, setPrevParam] = useState(param);
@@ -38,6 +40,8 @@ export function GenParamsFormModal({ isOpen, onClose, param, onSuccess }: GenPar
         value: "",
         description: "",
       });
+      setSelectedFile(null);
+      setFilePreview(null);
     }
   }
 
@@ -46,16 +50,39 @@ export function GenParamsFormModal({ isOpen, onClose, param, onSuccess }: GenPar
     setSubmitting(true);
     try {
       if (param) {
-        await GenParamService.update(param.code, formData);
+        if (formData.key === "LOGO_IMAGE_PATH" && selectedFile) {
+          const data = new FormData();
+          data.append("key", formData.key || "");
+          data.append("description", formData.description || "");
+          data.append("file", selectedFile);
+          await GenParamService.update(param.code, data);
+        } else {
+          await GenParamService.update(param.code, formData);
+        }
         showSnackbar("Parameter updated successfully", "success");
       } else {
-        const payload = {
-          ...formData,
-          code: `PRM-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-        };
-        await GenParamService.create(payload);
+        if (formData.key === "LOGO_IMAGE_PATH" && selectedFile) {
+          const data = new FormData();
+          data.append("code", `PRM-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
+          data.append("key", formData.key || "");
+          data.append("description", formData.description || "");
+          data.append("file", selectedFile);
+          await GenParamService.create(data);
+        } else {
+          const payload = {
+            ...formData,
+            code: `PRM-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+          };
+          await GenParamService.create(payload);
+        }
         showSnackbar("Parameter created successfully", "success");
       }
+
+      // Dynamically refresh project branding in the sidebar if modified
+      if (formData.key === "LOGO_IMAGE_PATH" || formData.key === "PROJECT_TITLE" || formData.key === "PROJECT_SUBTITLE") {
+        await fetchProjectSettings();
+      }
+
       onSuccess();
       onClose();
     } catch (error) {
@@ -81,17 +108,54 @@ export function GenParamsFormModal({ isOpen, onClose, param, onSuccess }: GenPar
             value={formData.key}
             onChange={(e) => setFormData({ ...formData, key: e.target.value })}
             required
+            disabled={!!param}
             icon={<Settings className="w-5 h-5" />}
           />
         </div>
         
-        <TextInput
-          label="Value"
-          placeholder="Parameter value..."
-          value={formData.value}
-          onChange={(e) => setFormData({ ...formData, value: e.target.value })}
-          required
-        />
+        {formData.key === "LOGO_IMAGE_PATH" ? (
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-slate-700">Logo Image</label>
+            <div className="flex items-center gap-4">
+              {(filePreview || formData.value) && (
+                <div className="w-16 h-16 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-2">
+                  <img 
+                    src={filePreview || `/api/be${formData.value}`} 
+                    alt="Logo Preview" 
+                    className="w-full h-full object-contain" 
+                  />
+                </div>
+              )}
+              <div className="flex-1">
+                <input 
+                  type="file" 
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setSelectedFile(file);
+                      setFilePreview(URL.createObjectURL(file));
+                    }
+                  }}
+                  className="block w-full text-sm text-slate-500
+                    file:mr-4 file:py-2 file:px-4
+                    file:rounded-full file:border-0
+                    file:text-sm file:font-semibold
+                    file:bg-blue-50 file:text-blue-700
+                    hover:file:bg-blue-100"
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <TextInput
+            label="Value"
+            placeholder="Parameter value..."
+            value={formData.value}
+            onChange={(e) => setFormData({ ...formData, value: e.target.value })}
+            required
+          />
+        )}
         
         <TextInput
           label="Description"

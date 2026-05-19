@@ -38,24 +38,23 @@ export function middleware(request: NextRequest) {
   const token = tokenCookie?.value;
   const { pathname } = request.nextUrl;
 
-  const prefix = process.env.NEXT_PUBLIC_API_PROXY_PREFIX || 'be';
-  const loginApiPath = `/api/${prefix}/auth/login`;
+  // Rute API (/api/...) selalu dilewatkan dari pengalihan middleware halaman web
+  if (pathname.startsWith('/api/')) {
+    return NextResponse.next();
+  }
 
-  // Paths that don't require authentication
-  const isPublicPath = pathname === '/login' || pathname === '/register' || pathname.startsWith(loginApiPath);
-
+  const isAuthPage = pathname === '/login' || pathname === '/register';
   const hasValidToken = token && !isTokenExpired(token);
 
-  if (!hasValidToken && !isPublicPath) {
+  if (!hasValidToken && !isAuthPage) {
     const response = NextResponse.redirect(new URL('/login', request.url));
-    // Proaktif menghapus cookie jika ada tetapi terdeteksi tidak valid/kadaluwarsa
     if (tokenCookie) {
       response.cookies.delete('access_token');
     }
     return response;
   }
 
-  if (hasValidToken && isPublicPath && pathname !== loginApiPath) {
+  if (hasValidToken && isAuthPage) {
     return NextResponse.redirect(new URL('/', request.url));
   }
 

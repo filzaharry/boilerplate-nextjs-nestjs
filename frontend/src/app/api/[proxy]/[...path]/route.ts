@@ -14,7 +14,12 @@ async function proxyRequest(req: NextRequest, { params }: { params: Promise<{ pr
 
   const path = resolvedParams.path.join('/');
   const searchParams = req.nextUrl.search;
-  const url = `${BACKEND_URL}/${path}${searchParams}`;
+  
+  let url = `${BACKEND_URL}/${path}${searchParams}`;
+  if (path.startsWith('uploads/')) {
+    const baseUrl = BACKEND_URL?.replace('/api/v1', '') || 'http://localhost:8000';
+    url = `${baseUrl}/${path}${searchParams}`;
+  }
   
   console.log(`BFF Proxy: ${req.method} ${req.url} -> ${url}`);
   
@@ -28,13 +33,32 @@ async function proxyRequest(req: NextRequest, { params }: { params: Promise<{ pr
   }
 
   try {
-    const body = ['GET', 'DELETE'].includes(req.method) ? undefined : await req.text();
+    let body: any = undefined;
+    if (!['GET', 'DELETE'].includes(req.method)) {
+      const contentType = req.headers.get('content-type');
+      if (contentType && contentType.includes('multipart/form-data')) {
+        body = await req.arrayBuffer();
+      } else {
+        body = await req.text();
+      }
+    }
 
     const response = await fetch(url, {
       method: req.method,
       headers: headers,
       body: body,
     });
+
+    if (path.startsWith('uploads/')) {
+      const blob = await response.blob();
+      return new NextResponse(blob, {
+        status: response.status,
+        headers: {
+          'Content-Type': response.headers.get('content-type') || 'application/octet-stream',
+          'Cache-Control': response.headers.get('cache-control') || 'public, max-age=31536000',
+        },
+      });
+    }
 
     let data;
     const contentType = response.headers.get('content-type');

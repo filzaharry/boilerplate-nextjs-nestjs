@@ -28,10 +28,11 @@ export function Sidebar() {
       setNavLoading(true);
       try {
         const menus: MasterMenu[] = await AuthService.getMenus();
+        const menusArray = Array.isArray(menus) ? menus : [];
         
         // Transform flat array to nested NavItem structure
-        const parents = menus.filter(m => !m.parent_id).sort((a, b) => a.sort_order - b.sort_order);
-        const children = menus.filter(m => m.parent_id);
+        const parents = menusArray.filter(m => !m.parent_id).sort((a, b) => a.sort_order - b.sort_order);
+        const children = menusArray.filter(m => m.parent_id);
 
         const transformed: NavItem[] = parents.map(parent => ({
           icon: getIconByName(parent.icon),

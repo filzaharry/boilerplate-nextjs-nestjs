@@ -16,17 +16,19 @@ export class GenParamService {
     return backendFetch(`/gen-params/${code}`);
   }
 
-  static async create(data: Partial<GenParam>): Promise<GenParam> {
+  static async create(data: Partial<GenParam> | FormData): Promise<GenParam> {
+    const isFormData = data instanceof FormData;
     return backendFetch('/gen-params', {
       method: 'POST',
-      body: JSON.stringify(data),
+      body: isFormData ? data : JSON.stringify(data),
     });
   }
 
-  static async update(code: string, data: Partial<GenParam>): Promise<GenParam> {
+  static async update(code: string, data: Partial<GenParam> | FormData): Promise<GenParam> {
+    const isFormData = data instanceof FormData;
     return backendFetch(`/gen-params/${code}`, {
       method: 'PATCH',
-      body: JSON.stringify(data),
+      body: isFormData ? data : JSON.stringify(data),
     });
   }
 

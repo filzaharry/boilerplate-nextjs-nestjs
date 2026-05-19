@@ -7,11 +7,14 @@ import { useState } from "react";
 import { AuthService } from "@/services/auth.service";
 import { useRouter } from "next/navigation";
 
+import { useAppStore } from "@/store/useAppStore";
+
 type LoginFormSectionProps = {
   showMobileLogo?: boolean;
 };
 
 export function LoginFormSection({ showMobileLogo = false }: LoginFormSectionProps) {
+  const { projectLogo, projectTitle } = useAppStore();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -43,15 +46,19 @@ export function LoginFormSection({ showMobileLogo = false }: LoginFormSectionPro
     <div className="w-full max-w-md">
       {showMobileLogo && (
         <div className="flex items-center justify-center mb-section-gap gap-unit">
-          <Droplets className="text-primary w-10 h-10" />
-          <span className="text-primary font-headline-xl text-headline-xl">Liquid</span>
+          {projectLogo ? (
+            <img src={`/api/be${projectLogo}`} alt="Logo" className="w-10 h-10 object-contain rounded-lg" />
+          ) : (
+            <Droplets className="text-primary w-10 h-10" />
+          )}
+          <span className="text-primary font-headline-xl text-headline-xl">{projectTitle}</span>
         </div>
       )}
 
       <div className="mb-section-gap">
         <h2 className="text-on-surface font-headline-xl text-headline-xl mb-unit">Welcome back</h2>
         <p className="text-on-surface-variant font-body-md text-body-md">
-          Enter your credentials to access your fluid dashboard.
+          Enter your credentials to access dashboard
         </p>
       </div>
 
@@ -90,9 +97,9 @@ export function LoginFormSection({ showMobileLogo = false }: LoginFormSectionPro
           />
           <div className="w-full flex justify-between">
             <div></div>
-            <a className="text-primary font-label-sm text-label-sm hover:underline" href="#">
+            {/* <a className="text-primary font-label-sm text-label-sm hover:underline" href="#">
               Forgot Password?
-            </a>
+            </a> */}
           </div>
         </div>
 

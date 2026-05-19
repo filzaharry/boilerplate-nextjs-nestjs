@@ -34,7 +34,6 @@ export function GenParamsTableSection({ openCreateModal, openEditModal, openDele
       <PageHeader
         title="General Parameters"
         description="Manage application system variables and parameters."
-        onCreate={openCreateModal}
       />
 
       {/* Table Card */}

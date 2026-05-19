@@ -12,8 +12,12 @@ export default function DashboardLayout({
 }: {
   children: ReactNode;
 }) {
-  const { isSidebarCollapsed, pageTitle, setPageTitle } = useAppStore();
+  const { isSidebarCollapsed, pageTitle, setPageTitle, fetchProjectSettings } = useAppStore();
   const pathname = usePathname();
+
+  useEffect(() => {
+    fetchProjectSettings();
+  }, [fetchProjectSettings]);
 
   // Optionally auto-set page title based on path if not set by the page
   useEffect(() => {

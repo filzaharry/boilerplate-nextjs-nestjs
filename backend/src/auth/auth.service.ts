@@ -14,11 +14,14 @@ export class AuthService {
   ) { }
 
   async login(dto: LoginDto) {
+    const trimmedUsername = dto.username?.trim();
+    const trimmedPassword = dto.password?.trim();
+
     const user = await this.prisma.user.findFirst({
       where: {
         OR: [
-          { email: dto.username },
-          { username: dto.username },
+          { email: trimmedUsername },
+          { username: trimmedUsername },
         ],
       },
       include: {
@@ -34,7 +37,7 @@ export class AuthService {
       }
     });
 
-    if (!user || !(await bcrypt.compare(dto.password, user.password))) {
+    if (!user || !(await bcrypt.compare(trimmedPassword, user.password))) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
@@ -128,13 +131,32 @@ export class AuthService {
           select: {
             name: true,
             description: true,
+            permissions: {
+              select: {
+                permission: {
+                  select: {
+                    slug: true,
+                  }
+                }
+              }
+            }
           }
         }
       }
     });
 
     if (!user) throw new NotFoundException('User not found');
-    return user;
+
+    const permissions = user.role?.permissions?.map((p) => p.permission.slug) || [];
+
+    if (user.role) {
+      delete (user.role as any).permissions;
+    }
+
+    return {
+      ...user,
+      permissions,
+    };
   }
 
   async getMenus(userId: string) {

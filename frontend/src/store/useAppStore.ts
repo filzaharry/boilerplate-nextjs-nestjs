@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { RoleService } from '@/services/role.service';
+import { GenParam } from '@/types/gen-param';
 
 interface RoleOption {
   id: string;
@@ -41,6 +42,12 @@ interface AppState {
   snackbar: SnackbarState;
   showSnackbar: (message: string, type?: 'success' | 'error' | 'info') => void;
   hideSnackbar: () => void;
+
+  // Project branding
+  projectLogo: string;
+  projectTitle: string;
+  projectSubtitle: string;
+  fetchProjectSettings: () => Promise<void>;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -76,4 +83,28 @@ export const useAppStore = create<AppState>((set) => ({
   hideSnackbar: () => set((state) => ({
     snackbar: { ...state.snackbar, isOpen: false }
   })),
+
+  projectLogo: "",
+  projectTitle: "Fluidity UI",
+  projectSubtitle: "Premium Analytics",
+  fetchProjectSettings: async () => {
+    try {
+      const prefix = process.env.NEXT_PUBLIC_API_PROXY_PREFIX || 'be';
+      const response = await fetch(`/api/${prefix}/gen-params?limit=100`);
+      const json = await response.json();
+      if (json && json.data) {
+        const paramsArray = Array.isArray(json.data.data) ? json.data.data : [];
+        const logoParam = paramsArray.find((p: GenParam) => p.key === 'LOGO_IMAGE_PATH');
+        const titleParam = paramsArray.find((p: GenParam) => p.key === 'PROJECT_TITLE');
+        const subtitleParam = paramsArray.find((p: GenParam) => p.key === 'PROJECT_SUBTITLE');
+        set({
+          projectLogo: logoParam ? logoParam.value : "",
+          projectTitle: titleParam ? titleParam.value : "Fluidity UI",
+          projectSubtitle: subtitleParam ? subtitleParam.value : "Premium Analytics",
+        });
+      }
+    } catch (error) {
+      console.error("Failed to fetch project settings:", error);
+    }
+  },
 }));
