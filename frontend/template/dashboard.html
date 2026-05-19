@@ -1,0 +1,457 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Liquid Dashboard - Overview</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#004493",
+              "outline-variant": "#c1c6d7",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#310048",
+              "surface-tint": "#005bc1",
+              "surface-bright": "#faf9fe",
+              "primary-fixed": "#d8e2ff",
+              "inverse-surface": "#2f3034",
+              "secondary-fixed": "#e2dfff",
+              "on-secondary-fixed-variant": "#3631b4",
+              "inverse-on-surface": "#f1f0f5",
+              "surface-container": "#eeedf3",
+              "on-surface": "#1a1b1f",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#dad9df",
+              "on-surface-variant": "#414755",
+              "surface-variant": "#e3e2e7",
+              "on-tertiary-fixed-variant": "#7201a2",
+              "on-secondary-fixed": "#0c006a",
+              "secondary-container": "#6664e4",
+              "on-secondary-container": "#fffbff",
+              "tertiary-container": "#a649d5",
+              "surface-container-low": "#f4f3f8",
+              outline: "#717786",
+              "primary-fixed-dim": "#adc6ff",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#e8b3ff",
+              "on-primary": "#ffffff",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              secondary: "#4c4aca",
+              primary: "#0058bc",
+              surface: "#faf9fe",
+              "inverse-primary": "#adc6ff",
+              "on-background": "#1a1b1f",
+              "on-primary-container": "#fefcff",
+              tertiary: "#8a2bb9",
+              "on-secondary": "#ffffff",
+              "primary-container": "#0070eb",
+              "on-tertiary-container": "#fffbff",
+              "tertiary-fixed": "#f6d9ff",
+              "surface-container-high": "#e9e7ed",
+              "secondary-fixed-dim": "#c2c1ff",
+              error: "#ba1a1a",
+              "surface-container-highest": "#e3e2e7",
+              background: "#faf9fe",
+              "on-primary-fixed": "#001a41",
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+            spacing: {
+              "element-gap": "16px",
+              unit: "8px",
+              gutter: "24px",
+              "container-padding": "32px",
+              "section-gap": "48px",
+            },
+            fontFamily: {
+              "body-md": ["Manrope"],
+              "label-sm": ["Manrope"],
+              "display-lg": ["Manrope"],
+              "headline-md": ["Manrope"],
+              "body-lg": ["Manrope"],
+              "headline-xl": ["Manrope"],
+            },
+            fontSize: {
+              "body-md": ["16px", { lineHeight: "1.5", letterSpacing: "0", fontWeight: "400" }],
+              "label-sm": ["13px", { lineHeight: "1", letterSpacing: "0.02em", fontWeight: "600" }],
+              "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+              "headline-md": ["24px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }],
+              "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+              "headline-xl": ["32px", { lineHeight: "1.2", letterSpacing: "-0.015em", fontWeight: "700" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+        background-color: #faf9fe;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .sidebar-expanded {
+        width: 256px;
+      }
+      .sidebar-collapsed {
+        width: 88px;
+      }
+    </style>
+  </head>
+  <body class="flex min-h-screen text-on-surface">
+    <!-- SideNavBar - Identity: Fluidity UI -->
+    <aside
+      class="fixed left-0 top-0 h-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border-r border-slate-100 dark:border-slate-800 shadow-2xl shadow-slate-200/50 dark:shadow-none flex flex-col p-6 space-y-2 z-50 transition-all duration-300 w-64 md:flex hidden"
+    >
+      <div class="flex items-center space-x-3 mb-8 px-2">
+        <div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+          <span class="material-symbols-outlined" data-icon="fluidity">fluid</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-lg font-extrabold tracking-tighter text-blue-600">Fluidity UI</span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Premium Analytics</span>
+        </div>
+      </div>
+      <nav class="flex-1 space-y-1">
+        <!-- Overview - Active -->
+        <a
+          class="flex items-center space-x-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-full active:scale-[0.98] transition-transform duration-150"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: &quot;FILL&quot; 1">dashboard</span>
+          <span class="font-manrope text-sm font-medium">Overview</span>
+        </a>
+        <a
+          class="flex items-center space-x-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all active:scale-[0.98] rounded-full"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+          <span class="font-manrope text-sm font-medium">Analytics</span>
+        </a>
+        <a
+          class="flex items-center space-x-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all active:scale-[0.98] rounded-full"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="description">description</span>
+          <span class="font-manrope text-sm font-medium">Reports</span>
+        </a>
+        <a
+          class="flex items-center space-x-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all active:scale-[0.98] rounded-full"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="group">group</span>
+          <span class="font-manrope text-sm font-medium">Team</span>
+        </a>
+        <a
+          class="flex items-center space-x-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all active:scale-[0.98] rounded-full"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="settings">settings</span>
+          <span class="font-manrope text-sm font-medium">Settings</span>
+        </a>
+      </nav>
+      <div class="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-1">
+        <div class="mb-4 px-4 py-4 bg-primary-container/10 rounded-2xl">
+          <p class="text-xs font-bold text-primary mb-2">Upgrade Pro</p>
+          <p class="text-[11px] text-slate-500 leading-tight mb-3">Get advanced real-time data insights.</p>
+          <button class="w-full py-2 bg-primary text-white text-xs font-bold rounded-full shadow-lg shadow-primary/20">Upgrade Now</button>
+        </div>
+        <a class="flex items-center space-x-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 transition-all rounded-full" href="#">
+          <span class="material-symbols-outlined" data-icon="help">help</span>
+          <span class="font-manrope text-sm font-medium">Support</span>
+        </a>
+        <a class="flex items-center space-x-3 px-4 py-3 text-error hover:bg-error/5 transition-all rounded-full" href="#">
+          <span class="material-symbols-outlined" data-icon="logout">logout</span>
+          <span class="font-manrope text-sm font-medium">Sign Out</span>
+        </a>
+      </div>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main class="flex-1 ml-0 md:ml-64 transition-all duration-300">
+      <!-- TopNavBar -->
+      <header
+        class="fixed top-0 right-0 left-0 md:left-64 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 shadow-sm z-40 flex justify-between items-center px-8 py-4"
+      >
+        <div class="flex items-center gap-4">
+          <button class="md:hidden p-2 text-slate-500">
+            <span class="material-symbols-outlined" data-icon="menu">menu</span>
+          </button>
+          <h1 class="text-xl font-bold text-slate-900 dark:text-white font-manrope tracking-tight">Overview</h1>
+        </div>
+        <div class="flex items-center gap-6">
+          <!-- Search Bar - On Left of Actions -->
+          <div class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-full w-64">
+            <span class="material-symbols-outlined text-slate-400 text-sm" data-icon="search">search</span>
+            <input class="bg-transparent border-none focus:ring-0 text-sm text-slate-600 dark:text-slate-300 w-full ml-2" placeholder="Search data..." type="text" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="p-2 text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors rounded-full active:scale-95 transition-transform duration-200">
+              <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+            </button>
+            <button class="p-2 text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors rounded-full active:scale-95 transition-transform duration-200">
+              <span class="material-symbols-outlined" data-icon="settings">settings</span>
+            </button>
+            <div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-2"></div>
+            <div class="flex items-center gap-3">
+              <img
+                alt="User Profile"
+                class="w-10 h-10 rounded-full border-2 border-primary/20 object-cover"
+                data-alt="Close-up professional headshot of a smiling young executive woman with soft studio lighting and a clean neutral background"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ljUN_C3DbnhfPRcUHLTDrq7GzIat34Ng_-BRbPDbxuztyOHG5g5H0l00UaYw0czublpHOINs4uaOsu1EUiD00zmCwCIKosYgM4_YpKHl4mJ13SYuVsrcvlOarOWh4SAXA7oWeQ7y0Dfhc7eWku7emz4XTvzvZROAtWAF2eWtsc_XEH_nJGv_hQ40Ir5ldsdTjT0pg3midcwHK8CibR0VAMcCujIVymp3LYdZ6qDQLaUgs8YQ8JnuyPkV9jRlrf_7--uO7jXHTkAG"
+              />
+              <div class="hidden sm:block">
+                <p class="text-sm font-bold text-slate-900 dark:text-white leading-none">Alex Rivera</p>
+                <p class="text-[11px] text-slate-500">Admin Account</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Page Content -->
+      <div class="mt-24 px-container-padding pb-12">
+        <!-- Summary Metric Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-section-gap">
+          <!-- Total Entries -->
+          <div class="bg-white rounded-lg p-6 shadow-[0px_20px_40px_rgba(0,0,0,0.04)] border border-[#E5E5EA] group hover:scale-[1.02] transition-all duration-300">
+            <div class="flex justify-between items-start mb-4">
+              <div class="p-3 bg-primary/10 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined" data-icon="all_inbox" style="font-variation-settings: &quot;FILL&quot; 1">all_inbox</span>
+              </div>
+              <span class="text-[12px] font-bold text-green-500 bg-green-50 px-2 py-1 rounded-full">+12.5%</span>
+            </div>
+            <p class="text-slate-500 text-label-sm uppercase tracking-wider mb-1">Total Entries</p>
+            <h3 class="text-headline-xl text-slate-900">42,892</h3>
+          </div>
+          <!-- Total Reject -->
+          <div class="bg-white rounded-lg p-6 shadow-[0px_20px_40px_rgba(0,0,0,0.04)] border border-[#E5E5EA] group hover:scale-[1.02] transition-all duration-300">
+            <div class="flex justify-between items-start mb-4">
+              <div class="p-3 bg-red-50 rounded-xl text-red-500 group-hover:bg-red-500 group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined" data-icon="cancel" style="font-variation-settings: &quot;FILL&quot; 1">cancel</span>
+              </div>
+              <span class="text-[12px] font-bold text-red-500 bg-red-50 px-2 py-1 rounded-full">-2.4%</span>
+            </div>
+            <p class="text-slate-500 text-label-sm uppercase tracking-wider mb-1">Total Reject</p>
+            <h3 class="text-headline-xl text-slate-900">1,204</h3>
+          </div>
+          <!-- Total Approve -->
+          <div class="bg-white rounded-lg p-6 shadow-[0px_20px_40px_rgba(0,0,0,0.04)] border border-[#E5E5EA] group hover:scale-[1.02] transition-all duration-300">
+            <div class="flex justify-between items-start mb-4">
+              <div class="p-3 bg-blue-50 rounded-xl text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: &quot;FILL&quot; 1">check_circle</span>
+              </div>
+              <span class="text-[12px] font-bold text-green-500 bg-green-50 px-2 py-1 rounded-full">+18.2%</span>
+            </div>
+            <p class="text-slate-500 text-label-sm uppercase tracking-wider mb-1">Total Approve</p>
+            <h3 class="text-headline-xl text-slate-900">38,415</h3>
+          </div>
+        </div>
+        <!-- Main Analytics Container -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+          <!-- Wide Line Chart Container -->
+          <div class="lg:col-span-2 bg-white rounded-lg p-container-padding shadow-[0px_20px_40px_rgba(0,0,0,0.04)] border border-[#E5E5EA]">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+              <div>
+                <h2 class="text-headline-md text-slate-900">Performance Trends</h2>
+                <p class="text-body-md text-slate-500">Activity volume across all channels</p>
+              </div>
+              <div class="flex bg-[#F2F2F7] p-1 rounded-full">
+                <button class="px-4 py-1.5 text-xs font-bold rounded-full transition-all bg-white shadow-sm text-primary">Daily</button>
+                <button class="px-4 py-1.5 text-xs font-bold rounded-full transition-all text-slate-500 hover:text-slate-900">Monthly</button>
+                <button class="px-4 py-1.5 text-xs font-bold rounded-full transition-all text-slate-500 hover:text-slate-900">Yearly</button>
+              </div>
+            </div>
+            <!-- Visual Chart Representation (CSS Only) -->
+            <div class="relative h-[320px] w-full flex items-end justify-between px-2">
+              <div class="absolute inset-0 flex flex-col justify-between py-2">
+                <div class="border-b border-slate-50 w-full h-0"></div>
+                <div class="border-b border-slate-50 w-full h-0"></div>
+                <div class="border-b border-slate-50 w-full h-0"></div>
+                <div class="border-b border-slate-50 w-full h-0"></div>
+                <div class="border-b border-slate-100 w-full h-0"></div>
+              </div>
+              <!-- Line Path Simulation -->
+              <svg class="absolute inset-0 w-full h-full preserve-3d" fill="none" viewbox="0 0 800 300">
+                <path d="M0,250 Q100,220 200,100 T400,150 T600,50 T800,80" fill="none" stroke="url(#gradient-line)" stroke-linecap="round" stroke-width="4"></path>
+                <path d="M0,250 Q100,220 200,100 T400,150 T600,50 T800,80 V300 H0 Z" fill="url(#gradient-area)" opacity="0.1"></path>
+                <defs>
+                  <lineargradient gradientunits="userSpaceOnUse" id="gradient-line" x1="0" x2="800" y1="0" y2="0">
+                    <stop stop-color="#007AFF"></stop>
+                    <stop offset="1" stop-color="#6664e4"></stop>
+                  </lineargradient>
+                  <lineargradient gradientunits="userSpaceOnUse" id="gradient-area" x1="0" x2="0" y1="0" y2="300">
+                    <stop stop-color="#007AFF"></stop>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+                  </lineargradient>
+                </defs>
+              </svg>
+              <!-- Data Points -->
+              <div class="z-10 w-full flex justify-between items-end pb-8 opacity-50">
+                <span class="text-[10px] font-bold text-slate-400">MON</span>
+                <span class="text-[10px] font-bold text-slate-400">TUE</span>
+                <span class="text-[10px] font-bold text-slate-400">WED</span>
+                <span class="text-[10px] font-bold text-slate-400">THU</span>
+                <span class="text-[10px] font-bold text-slate-400">FRI</span>
+                <span class="text-[10px] font-bold text-slate-400">SAT</span>
+                <span class="text-[10px] font-bold text-slate-400">SUN</span>
+              </div>
+            </div>
+          </div>
+          <!-- Pie Chart / Distribution Container -->
+          <div class="bg-white rounded-lg p-container-padding shadow-[0px_20px_40px_rgba(0,0,0,0.04)] border border-[#E5E5EA] flex flex-col">
+            <h2 class="text-headline-md text-slate-900 mb-2">Category Split</h2>
+            <p class="text-body-md text-slate-500 mb-8">Data distribution by type</p>
+            <div class="flex-1 flex flex-col items-center justify-center">
+              <!-- Custom CSS Pie Chart -->
+              <div class="relative w-48 h-48 rounded-full border-[24px] border-slate-100 flex items-center justify-center mb-8">
+                <div class="absolute inset-0 rounded-full border-[24px] border-primary border-t-transparent border-l-transparent -rotate-45"></div>
+                <div class="absolute inset-0 rounded-full border-[24px] border-tertiary-container border-b-transparent border-r-transparent rotate-12"></div>
+                <div class="text-center">
+                  <span class="text-headline-xl text-slate-900">88%</span>
+                  <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Efficiency</p>
+                </div>
+              </div>
+              <!-- Legend -->
+              <div class="w-full space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-primary"></div>
+                    <span class="text-sm font-medium text-slate-600">Approved</span>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900">65%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
+                    <span class="text-sm font-medium text-slate-600">Pending</span>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900">23%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <span class="text-sm font-medium text-slate-600">Rejected</span>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900">12%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Transactions / Table View (Added for Bento Grid feel) -->
+        <div class="mt-gutter bg-white rounded-lg p-container-padding shadow-[0px_20px_40px_rgba(0,0,0,0.04)] border border-[#E5E5EA]">
+          <div class="flex justify-between items-center mb-8">
+            <h2 class="text-headline-md text-slate-900">Recent Activity</h2>
+            <button class="text-sm font-bold text-primary flex items-center gap-1 hover:gap-2 transition-all">
+              View All <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="border-b border-slate-50">
+                  <th class="pb-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Entry ID</th>
+                  <th class="pb-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Operator</th>
+                  <th class="pb-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Status</th>
+                  <th class="pb-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Timestamp</th>
+                  <th class="pb-4 text-right text-[11px] font-bold text-slate-400 uppercase tracking-widest">Value</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-50">
+                <tr class="group hover:bg-slate-50/50 transition-colors">
+                  <td class="py-4 text-sm font-bold text-slate-900">#TR-8921</td>
+                  <td class="py-4">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-primary">JD</div>
+                      <span class="text-sm text-slate-600">John Doe</span>
+                    </div>
+                  </td>
+                  <td class="py-4">
+                    <span class="px-3 py-1 bg-green-50 text-green-600 text-[11px] font-bold rounded-full">Completed</span>
+                  </td>
+                  <td class="py-4 text-sm text-slate-500">2 mins ago</td>
+                  <td class="py-4 text-sm font-bold text-slate-900 text-right">$1,240.00</td>
+                </tr>
+                <tr class="group hover:bg-slate-50/50 transition-colors">
+                  <td class="py-4 text-sm font-bold text-slate-900">#TR-8920</td>
+                  <td class="py-4">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-primary">SW</div>
+                      <span class="text-sm text-slate-600">Sarah Williams</span>
+                    </div>
+                  </td>
+                  <td class="py-4">
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[11px] font-bold rounded-full">Pending</span>
+                  </td>
+                  <td class="py-4 text-sm text-slate-500">14 mins ago</td>
+                  <td class="py-4 text-sm font-bold text-slate-900 text-right">$842.10</td>
+                </tr>
+                <tr class="group hover:bg-slate-50/50 transition-colors">
+                  <td class="py-4 text-sm font-bold text-slate-900">#TR-8919</td>
+                  <td class="py-4">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-primary">MK</div>
+                      <span class="text-sm text-slate-600">Marcus King</span>
+                    </div>
+                  </td>
+                  <td class="py-4">
+                    <span class="px-3 py-1 bg-red-50 text-red-600 text-[11px] font-bold rounded-full">Rejected</span>
+                  </td>
+                  <td class="py-4 text-sm text-slate-500">1 hour ago</td>
+                  <td class="py-4 text-sm font-bold text-slate-900 text-right">$2,100.50</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Mobile Navigation Bar - Suppression Logic applied: Visible on Mobile Only -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 glass-panel border-t border-slate-200/50 flex justify-around items-center py-3 px-4 z-50">
+      <button class="flex flex-col items-center gap-1 text-primary">
+        <span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: &quot;FILL&quot; 1">dashboard</span>
+        <span class="text-[10px] font-bold">Overview</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-slate-400">
+        <span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+        <span class="text-[10px] font-medium">Analytics</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-slate-400">
+        <span class="material-symbols-outlined" data-icon="description">description</span>
+        <span class="text-[10px] font-medium">Reports</span>
+      </button>
+      <button class="flex flex-col items-center gap-1 text-slate-400">
+        <span class="material-symbols-outlined" data-icon="settings">settings</span>
+        <span class="text-[10px] font-medium">Settings</span>
+      </button>
+    </nav>
+    <!-- Contextual FAB - Enabled for Dashboard/Overview -->
+    <button
+      class="fixed bottom-24 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center z-40 active:scale-90 transition-transform duration-200 md:bottom-8"
+    >
+      <span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+    </button>
+  </body>
+</html>
