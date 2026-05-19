@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            BigInt    @id @default(autoincrement())
+  name          String    @db.VarChar(255)
+  code          String    @unique @db.VarChar(50)
+  username      String    @unique @db.VarChar(100)
+  email         String    @unique @db.VarChar(255)
+  password      String    @db.VarChar(255)
+  created_at    DateTime? @default(now()) @db.Timestamptz
+  updated_at    DateTime? @updatedAt @db.Timestamptz
+  deleted_at    DateTime? @db.Timestamptz
+  role_id       BigInt?
+  phone         String?   @db.VarChar(20)
+
+  role          Role?     @relation(fields: [role_id], references: [id])
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model Otp {
+  id         BigInt    @id @default(autoincrement())
+  email      String    @db.VarChar(255)
+  code       String    @db.VarChar(6)
+  expired_at DateTime? @db.Timestamptz
+  created_at DateTime? @default(now()) @db.Timestamptz
+
+  @@map("otps")
+}
+
+model Role {
+  id           BigInt    @id @default(autoincrement())
+  code         String    @unique @db.VarChar(50)
+  name         String    @db.VarChar(100)
+  description  String?   @db.Text
+  created_at   DateTime? @default(now()) @db.Timestamptz
+  updated_at   DateTime? @updatedAt @db.Timestamptz
+  deleted_at   DateTime? @db.Timestamptz
+  is_active    BigInt?   @default(1)
+
+  users        User[]
+  permissions  RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id         BigInt    @id @default(autoincrement())
+  name       String    @db.VarChar(100)
+  slug       String    @unique @db.VarChar(100)
+  group_name String?   @db.VarChar(100)
+  created_at DateTime? @default(now()) @db.Timestamptz
+  updated_at DateTime? @updatedAt @db.Timestamptz
+  menu_id    BigInt?
+
+  menu       MasterMenu? @relation(fields: [menu_id], references: [id])
+  roles      RolePermission[]
+
+  @@map("permissions")
+}
+
+model MasterMenu {
+  id              BigInt    @id @default(autoincrement())
+  name            String    @db.VarChar(100)
+  path            String?   @db.VarChar(255)
+  icon            String?   @db.VarChar(100)
+  type            String?   @default("item") @db.VarChar(50)
+  parent_id       BigInt?
+  sort_order      BigInt?   @default(0)
+  status          BigInt?   @default(1)
+  permission_slug String?   @db.VarChar(100)
+  created_at      DateTime? @default(now()) @db.Timestamptz
+  updated_at      DateTime? @updatedAt @db.Timestamptz
+  deleted_at      DateTime? @db.Timestamptz
+  group_name      String?   @default("") @db.VarChar(100)
+
+  parent          MasterMenu? @relation("MenuToMenu", fields: [parent_id], references: [id])
+  children        MasterMenu[] @relation("MenuToMenu")
+  permissions     Permission[]
+
+  @@map("master_menus")
+}
+
+model RolePermission {
+  role_id       BigInt
+  permission_id BigInt
+
+  role          Role       @relation(fields: [role_id], references: [id])
+  permission    Permission @relation(fields: [permission_id], references: [id])
+
+  @@id([role_id, permission_id])
+  @@map("role_permissions")
+}
+
+model RefreshToken {
+  id         BigInt    @id @default(autoincrement())
+  user_id    BigInt
+  token      String    @unique @db.VarChar(500)
+  expires_at DateTime  @db.Timestamptz
+  created_at DateTime? @default(now()) @db.Timestamptz
+  updated_at DateTime? @updatedAt @db.Timestamptz
+
+  user       User      @relation(fields: [user_id], references: [id])
+
+  @@map("refresh_tokens")
+}
+
+model MasterParam {
+  id          BigInt    @id @default(autoincrement())
+  code        String    @unique @db.VarChar(50)
+  key         String    @unique @db.VarChar(100)
+  value       String    @db.Text
+  description String?   @db.Text
+  status      BigInt?   @default(1)
+  created_at  DateTime? @default(now()) @db.Timestamptz
+  updated_at  DateTime? @updatedAt @db.Timestamptz
+  deleted_at  DateTime? @db.Timestamptz
+  created_by  BigInt?
+  updated_by  BigInt?
+
+  @@map("master_params")
+}
+
+model Entry {
+  id                    Int       @id @default(autoincrement())
+  uuid                  String    @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  userId                Int?
+  storeId               Int?
+  flowDataId            Int?
+  mediaId               Int?
+  validateById          Int?
+  invalidReasonId       Int?
+  approvedById          Int?
+  couponId              String    @default("") @db.VarChar(200)
+  coupon                String    @default("") @db.VarChar(255)
+  sender                String    @default("") @db.VarChar(50)
+  id_number             String    @default("") @db.VarChar(255)
+  id_number_admin       String    @default("") @db.VarChar(100)
+  ktp_name_admin        String    @default("") @db.VarChar(100)
+  name                  String    @default("") @db.VarChar(255)
+  tglLahir              String    @default("") @db.VarChar(100)
+  hp                    String    @default("") @db.VarChar(100)
+  city                  String    @default("") @db.VarChar(100)
+  invalid_reason_admin  String    @default("") @db.VarChar(255)
+  invalidReasonAdminId  Int?
+  message               String    @default("") @db.Text
+  purchase_no           String    @default("") @db.VarChar(100)
+  approve_reason        String    @default("") @db.VarChar(255)
+  purchase_no_admin     String    @default("") @db.VarChar(100)
+  purchase_amount       Decimal?  @db.Decimal
+  purchase_amount_admin Decimal?  @db.Decimal
+  is_valid              Int       @default(0)
+  is_valid_admin        Int?      @default(0)
+  is_approved           Int       @default(0)
+  approvedById_admin    Int?
+  is_approved_admin     Int?      @default(0)
+  totalCoupon           Int       @default(0)
+  totalPoint            Int       @default(0)
+  totalUpload           Int       @default(0)
+  totalReminder         Int       @default(0)
+  status                Int       @default(1)
+  purchase_date         DateTime? @db.Timestamptz
+  purchase_date_admin   DateTime? @db.Timestamptz
+  validation_date_store DateTime? @db.Timestamptz
+  validation_date_admin DateTime? @db.Timestamptz
+  approved_date         DateTime? @db.Timestamptz
+  rcvd_time             DateTime? @db.Timestamptz
+  is_deleted            Int       @default(0)
+  deleted_at            DateTime? @db.Timestamptz
+  createdById           Int?
+  updatedById           Int?
+  deletedById           Int?
+  created_at            DateTime? @default(now()) @db.Timestamptz
+  updated_at            DateTime? @updatedAt @db.Timestamptz
+  submission_step       String    @default("") @db.VarChar(50)
+  retryCount            Int       @default(0)
+  fullname              String    @default("") @db.VarChar(255)
+  birthdate             DateTime? @db.Timestamptz
+  gender                String    @default("") @db.VarChar(50)
+  address               String?   @db.Text
+  age                   Int?
+  regency               String?   @db.VarChar(100)
+  province_ktp          String?   @db.VarChar(100)
+  regency_ktp           String?   @db.VarChar(100)
+  district_ktp          String?   @db.VarChar(100)
+  identity              String?   @db.VarChar(100)
+  email                 String?   @db.VarChar(100)
+
+  @@map("entries")
+}
